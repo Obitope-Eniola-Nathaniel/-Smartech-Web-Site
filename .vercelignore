@@ -1,0 +1,8 @@
+/image
+public/pending
+public/videos
+docs
+tests
+screenshots
+*.pdf
+/*.jpeg

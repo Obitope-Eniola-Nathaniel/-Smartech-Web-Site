@@ -72,9 +72,11 @@ export default async function ProductPage({ params }: Props) {
       )}
       <div className="container-page section grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          {p.images.map((i) => (
+          {p.images.map((i) => i.src && (
             <figure key={i.alt}>
-              <Image src={i.src} alt={i.alt} sizes="(min-width: 1024px) 560px, 100vw" priority className="h-auto w-full border border-border" />
+              <div className="relative aspect-square border border-border">
+                <Image src={i.src} alt={i.alt} fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
+              </div>
               {i.illustrative && <figcaption className="mt-2 text-xs text-muted">Illustrative image</figcaption>}
             </figure>
           ))}

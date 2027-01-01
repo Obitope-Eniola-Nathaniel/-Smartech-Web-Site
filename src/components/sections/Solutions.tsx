@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import business from "../../../public/images/lifestyle/business.webp";
+import business from "../../../public/images/lifestyle/equipment-room.webp";
 import { SectionHeading } from "../ui/SectionHeading";
 
 const solutions = [
@@ -21,7 +21,7 @@ const solutions = [
     cta: "Solutions for your business",
     href: "/solutions/commercial",
     image: business,
-    alt: "A worker in a safety vest fitting a large array of solar panels",
+    alt: "Illustration of inverters and batteries in an equipment room",
   },
 ];
 
@@ -32,7 +32,8 @@ export function Solutions() {
         <SectionHeading title="Powering a better everyday life." id="solutions-title">
           Power cuts interrupt evenings at home and hours of trade. Start with what matters most to you.
         </SectionHeading>
-        <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-6 lg:gap-10">
+        <p className="mt-8 text-xs text-muted">Photographs are illustrative.</p>
+        <div className="mt-2 grid gap-10 md:grid-cols-2 md:gap-6 lg:gap-10">
           {solutions.map((s) => (
             <article key={s.title} className="flex flex-col">
               {s.image ? (

@@ -1,4 +1,5 @@
-import { z } from "zod";
+import { legalApproved } from "./legal";
+import { z } from "./schema";
 
 // The only place business facts live. Add nothing here that the owner has not confirmed.
 const phone = z.object({ display: z.string(), e164: z.string().regex(/^\+234\d{10}$/) });
@@ -36,6 +37,9 @@ export const fullAddress = `${business.address.street}, ${business.address.area}
 
 /** Set only at official launch. Its presence is what allows search engines to index the site. */
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || null;
+
+/** Drafts can be read on review deployments but are never published on the official site. */
+export const showLegal = legalApproved || !siteUrl;
 
 /** Address used for canonical and social links. On Vercel previews it follows the deployment. */
 export const baseUrl =

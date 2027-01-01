@@ -1,6 +1,6 @@
 import Link from "next/link";
 import installation from "../../../public/images/services/installation.webp";
-import arrays from "../../../public/images/lifestyle/business.webp";
+import arrays from "../../../public/images/lifestyle/equipment-room.webp";
 import { CtaBand } from "../../components/ui/CtaBand";
 import { Editorial } from "../../components/ui/Editorial";
 import { JsonLd } from "../../components/ui/JsonLd";
@@ -11,7 +11,7 @@ import { enquiryHref } from "../../lib/enquiry";
 import { pageMetadata } from "../../lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Solar Installation and Supply in Lagos",
+  title: "Solar Installation and Supply, Ikorodu, Lagos",
   description: "Solar energy solutions, equipment supply, installation and logistics from SMARTTECHLICS in Ikorodu, Lagos.",
   path: "/services",
 });
@@ -30,7 +30,7 @@ export default function ServicesPage() {
         We help households and businesses deal with unreliable electricity: choosing the right equipment, supplying it and installing it.
       </PageHeader>
 
-      <Editorial image={arrays} alt="A worker in a safety vest fitting a large array of solar panels" caption="Illustrative photograph" title="Solar energy solutions and equipment">
+      <Editorial first image={arrays} alt="Illustration of inverters and batteries in an equipment room" caption="Illustrative image" title="Solar energy solutions and equipment">
         <p className="mt-4 text-muted">A system that suits you starts with what you need to keep running, not with a particular product.</p>
         <ul className="mt-6 border-t border-border">
           <li className="border-b border-border py-3">Help working out which appliances to back up</li>

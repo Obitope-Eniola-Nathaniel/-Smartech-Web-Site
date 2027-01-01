@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { services } from "../../../content/home";
-import installation from "../../../public/images/services/installation.webp";
+import installation from "../../../public/images/lifestyle/battery-room.webp";
 import { SectionHeading } from "../ui/SectionHeading";
 
 export function Services() {
@@ -11,7 +11,7 @@ export function Services() {
         <figure>
           <Image
             src={installation}
-            alt="Illustration of a technician in safety gear fixing a solar panel to a roof"
+            alt="Illustration of a battery rack and inverter installed in a room"
             sizes="(min-width: 1024px) 570px, 100vw"
             placeholder="blur"
             className="w-full rounded-card"

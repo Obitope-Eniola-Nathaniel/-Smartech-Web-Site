@@ -36,6 +36,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             "@type": "LocalBusiness",
             name: business.name,
             url: baseUrl,
+            logo: new URL("/images/brand/logo-mark.png", baseUrl).toString(),
+            image: new URL("/images/brand/share.jpg", baseUrl).toString(),
             slogan: business.tagline,
             description: business.description,
             telephone: business.phones.map((p) => p.e164),

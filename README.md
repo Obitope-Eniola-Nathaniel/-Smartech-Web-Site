@@ -18,3 +18,4 @@ npm run screenshots   # needs: npx next start -p 3210
 - Image sources and crops: `scripts/prepare-images.mjs`
 - Settings: copy `.env.example` to `.env.local` (site address, WhatsApp number). Rebuild after changing them.
 - Plans and status: `docs/`
+- Pictures: `content/assets.json` decides what is published (see `docs/ASSET_REGISTER.md`). Original sources in `image/` are not in Git; keep a backup.

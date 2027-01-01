@@ -1,5 +1,5 @@
 import Link from "next/link";
-import arrays from "../../../public/images/hero/home.webp";
+import arrays from "../../../public/images/lifestyle/battery-room.webp";
 import { business, fullAddress } from "../../../content/business";
 import { services } from "../../../content/home";
 import { CtaBand } from "../../components/ui/CtaBand";
@@ -46,7 +46,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <Editorial image={arrays} alt="Rows of solar panels on a flat rooftop under a clear sky" caption="Illustrative photograph" tint title="The problems we help solve">
+      <Editorial image={arrays} alt="Illustration of a battery rack and inverter installed in a room" caption="Illustrative image" tint title="The problems we help solve">
         <dl className="mt-6 border-t border-border">
           {problems.map(([name, detail]) => (
             <div key={name} className="border-b border-border py-4">

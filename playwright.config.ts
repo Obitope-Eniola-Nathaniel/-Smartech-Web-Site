@@ -1,11 +1,11 @@
 import { defineConfig } from "@playwright/test";
 
-// A port of its own, so tests never run against another project's dev server.
-const url = "http://localhost:3210";
+// Own port, so tests never run against another project. Set SITE to test a deployment instead.
+const local = "http://localhost:3210";
 
 export default defineConfig({
   testDir: "tests/e2e",
-  timeout: 60_000,
-  use: { baseURL: url },
-  webServer: { command: "npx next start -p 3210", url, reuseExistingServer: true },
+  timeout: 90_000,
+  use: { baseURL: process.env.SITE ?? local },
+  webServer: process.env.SITE ? undefined : { command: "npx next start -p 3210", url: local, reuseExistingServer: true },
 });

@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.env*
+image
+docs
+tests
+screenshots
+test-results
+playwright-report
+public/pending
+public/videos
+*.pdf
+/*.jpeg

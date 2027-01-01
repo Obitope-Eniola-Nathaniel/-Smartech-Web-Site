@@ -14,7 +14,7 @@ export const solutions: Solution[] = [
     name: "For your home",
     title: "Comfort that does not depend on the grid",
     intro: "Power cuts spoil food, stop fans and leave the house dark. A solar and battery system can keep the things your household relies on running.",
-    meta: "Residential solar power in Lagos: backup for lights, fans, refrigeration and more. Talk to SMARTTECHLICS in Ikorodu.",
+    meta: "Solar solutions for homes: backup for lights, fans, refrigeration and more. Talk to SMARTTECHLICS in Ikorodu, Lagos.",
     needs: [
       ["Evenings without light", "Backup for lighting, fans and the television."],
       ["Food spoiling in outages", "Systems sized to run a fridge or freezer."],
@@ -28,7 +28,7 @@ export const solutions: Solution[] = [
     name: "For your business",
     title: "Keep working when the power goes",
     intro: "Every outage can mean idle staff, lost sales or damaged stock. Planning backup around essential equipment helps your operations continue.",
-    meta: "Solar power for shops, offices and businesses in Lagos. Plan backup around essential equipment with SMARTTECHLICS.",
+    meta: "Solar solutions for shops, offices and businesses. Plan backup around essential equipment with SMARTTECHLICS in Ikorodu, Lagos.",
     needs: [
       ["Sales and service interrupted", "Backup for point-of-sale, lights, fans and internet."],
       ["Office work stopping", "Power for computers, networking and essential equipment."],

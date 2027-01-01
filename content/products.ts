@@ -1,6 +1,5 @@
-import type { StaticImageData } from "next/image";
-import { z } from "zod";
-import generator from "../public/images/categories/solar-generators.webp";
+import { asset } from "./media";
+import { z } from "./schema";
 
 // Individual products. A product gets a public page only when `verified` is true, meaning the owner has
 // confirmed the business sells it and that every detail listed here is correct. Leave unknown fields out.
@@ -12,7 +11,7 @@ export type Product = {
   verified: boolean;
   summary: string;
   description: string;
-  images: { src: StaticImageData; alt: string; illustrative?: boolean }[];
+  images: { src?: string; alt: string; illustrative?: boolean }[];
   specs?: [label: string, value: string][];
   applications?: string[];
   features?: string[];
@@ -22,7 +21,7 @@ export type Product = {
   availability?: string;
 };
 
-const image = { src: generator, alt: "Illustration of an Echo Series solar generator", illustrative: true };
+const image = { src: asset("categories/solar-generators"), alt: "Illustration of an Echo Series solar generator", illustrative: true };
 
 // DRAFTS from supplier promotional material, not yet confirmed by the owner. No price or warranty on purpose.
 export const products: Product[] = [

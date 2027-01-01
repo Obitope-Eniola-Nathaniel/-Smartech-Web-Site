@@ -26,6 +26,12 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
+  /* keeps keyboard focus from landing underneath the mobile call bar */
+  @media (width < 48rem) {
+    html {
+      scroll-padding-bottom: 6rem;
+    }
+  }
   body {
     @apply bg-white font-sans text-base leading-relaxed text-ink antialiased;
   }

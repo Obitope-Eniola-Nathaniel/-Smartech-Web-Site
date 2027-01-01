@@ -21,7 +21,7 @@ export const generateStaticParams = () => categories.map((c) => ({ category: c.s
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCategory((await params).category);
   if (!c) return {};
-  return pageMetadata({ title: `${c.name} in Lagos`, description: `${c.summary} Ask SMARTTECHLICS in Ikorodu for options and a quote.`, path: `/products/${c.slug}` });
+  return pageMetadata({ title: c.seoTitle ?? `${c.name} in Ikorodu, Lagos`, description: `${c.summary} Ask SMARTTECHLICS in Ikorodu for options and a quote.`, path: `/products/${c.slug}` });
 }
 
 export default async function CategoryPage({ params }: Props) {
@@ -66,7 +66,9 @@ export default async function CategoryPage({ params }: Props) {
         </div>
         {category.image && (
           <figure className="max-lg:order-first">
-            <Image src={category.image} alt={category.alt!} sizes="(min-width: 1024px) 500px, 100vw" priority className="h-auto w-full rounded-card max-lg:aspect-[4/3] max-lg:object-cover" />
+            <div className="relative aspect-[4/3] overflow-hidden rounded-card lg:aspect-square">
+              <Image src={category.image} alt={category.alt!} fill sizes="(min-width: 1024px) 500px, 100vw" loading="eager" fetchPriority="high" className="object-cover" />
+            </div>
             {category.illustrative && <figcaption className="mt-2 text-xs text-muted">Illustrative image, not a specific model or a company installation</figcaption>}
           </figure>
         )}

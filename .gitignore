@@ -8,3 +8,16 @@ screenshots/
 .env*.local
 # unapproved media, see scripts/prepare-video.mjs
 public/videos/
+
+# Pictures awaiting permission (built locally only)
+public/pending/
+
+# Client source materials: kept on disk and backed up elsewhere, never in the repository
+/image/
+/*.pdf
+/*.jpeg
+/*.jpg
+
+# temporary files
+*.log
+*.tmp

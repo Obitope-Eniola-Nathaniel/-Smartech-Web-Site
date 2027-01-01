@@ -45,7 +45,9 @@ Phase 1 can start with temporary assets (a logo crop and an interim hero), clear
 
 ## Status
 
-Phase 1 delivered and on the Vercel preview. Phase 2 delivered, awaiting review: see [PHASE_2_REPORT.md](PHASE_2_REPORT.md). Content now lives in `content/catalogue.ts`, `products.ts`, `solutions.ts`, `home.ts` and `business.ts`.
+Phase 1 delivered and on the Vercel preview. Phase 2 delivered, awaiting review: see [PHASE_2_REPORT.md](PHASE_2_REPORT.md). **Phase 3 (estimator) is on hold.** Phase 4 audit delivered: see [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md), [DEPLOYMENT.md](DEPLOYMENT.md) and [ANALYTICS.md](ANALYTICS.md).
+
+Content now lives in `content/catalogue.ts`, `products.ts`, `solutions.ts`, `home.ts` and `business.ts`.
 
 ## Launch checklist
 

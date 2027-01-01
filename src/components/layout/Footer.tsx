@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { business, fullAddress, socialLinks } from "../../../content/business";
+import { business, fullAddress, showLegal, socialLinks } from "../../../content/business";
 import { categories } from "../../../content/catalogue";
 import { services } from "../../../content/home";
 import { Logo } from "../ui/Logo";
@@ -62,10 +62,10 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {business.name}
           </p>
-          <ul className="flex gap-5">
-            {[{ label: "About", href: "/about" }, { label: "Solutions", href: "/solutions" }, { label: "Contact", href: "/contact" }, ...socialLinks].map((l) => (
+          <ul className="flex flex-wrap gap-x-5 gap-y-1">
+            {[{ label: "About", href: "/about" }, { label: "Solutions", href: "/solutions" }, { label: "Contact", href: "/contact" }, ...(showLegal ? [{ label: "Privacy", href: "/privacy" }, { label: "Terms", href: "/terms" }] : []), ...socialLinks].map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="py-1 hover:text-white hover:underline">
+                <Link href={l.href} className="inline-block py-1.5 hover:text-white hover:underline">
                   {l.label}
                 </Link>
               </li>

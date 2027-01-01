@@ -124,6 +124,9 @@ export function Quote({ products = [], onContactPage = false }: { products?: { s
               Copy Message
             </button>
           </div>
+          {!business.whatsapp && (
+            <p className="mt-3 hidden text-sm text-muted pointer-fine:block">On a computer, copy the message and send it from your phone, or call us.</p>
+          )}
           <p role="status" className="mt-3 min-h-5 text-sm text-green-700">
             {status}
           </p>

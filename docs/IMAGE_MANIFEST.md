@@ -1,5 +1,7 @@
 # Image Manifest
 
+> What is published now is recorded in [ASSET_REGISTER.md](ASSET_REGISTER.md).
+
 Every supplied file was opened and viewed. Originals stay untouched; web copies are generated into `public/`.
 
 Status: **Use** = ready · **Confirm** = needs owner approval · **Reference** = not published.
