@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blue-700: #08276d;
+  --color-navy-900: #061b38;
+  --color-orange-500: #ff8300;
+  --color-orange-600: #e87700;
+  --color-yellow-400: #ffc629;
+  --color-green-700: #1a7a2c;
+  --color-green-500: #219c38;
+  --color-grey-50: #f5f7fa;
+  --color-ink: #111827;
+  --color-muted: #556274;
+  --color-border: #e2e8f0;
+  --color-control: #7c8798;
+
+  --radius-control: 4px;
+  --radius-card: 6px;
+
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-white font-sans text-base leading-relaxed text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-blue-700);
+    outline-offset: 2px;
+  }
+  .bg-navy-900 :focus-visible,
+  footer :focus-visible {
+    outline-color: var(--color-yellow-400);
+  }
+  /* light surfaces nested inside navy keep the blue ring */
+  .bg-white :focus-visible {
+    outline-color: var(--color-blue-700);
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1264px] px-5 md:px-8;
+  }
+  .section {
+    @apply py-14 lg:py-24;
+  }
+  .eyebrow {
+    @apply text-[13px] font-semibold uppercase tracking-[0.08em] text-blue-700;
+  }
+  .h2 {
+    @apply font-heading text-[1.75rem] font-bold leading-tight tracking-tight lg:text-[2.375rem];
+  }
+  .h3 {
+    @apply font-heading text-lg font-semibold leading-snug lg:text-xl;
+  }
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-control border border-transparent px-6 text-[15px] font-semibold transition-colors;
+  }
+  .btn-primary {
+    @apply bg-orange-500 text-navy-900 hover:bg-orange-600;
+  }
+  .btn-outline {
+    @apply border-blue-700 text-blue-700 hover:bg-blue-700 hover:text-white;
+  }
+  .btn-on-navy {
+    @apply border-white/60 text-white hover:bg-white hover:text-navy-900;
+  }
+  .text-link {
+    @apply text-sm font-semibold text-blue-700 underline-offset-4 hover:underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
