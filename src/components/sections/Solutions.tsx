@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import business from "../../../public/images/lifestyle/business.webp";
 import { SectionHeading } from "../ui/SectionHeading";
 
@@ -7,7 +8,8 @@ const solutions = [
     title: "For your home",
     summary: "Comfort, convenience and peace of mind.",
     needs: "Keep lights, fans, the fridge and the television going when the grid does not.",
-    cta: "Talk to us about your home",
+    cta: "Solutions for your home",
+    href: "/solutions/residential",
     // No family photograph has been supplied yet. Add { image, alt } here when it arrives.
     image: undefined,
     alt: "",
@@ -16,7 +18,8 @@ const solutions = [
     title: "For your business",
     summary: "Reliable energy solutions to support your daily operations.",
     needs: "Plan backup around the equipment your work cannot do without.",
-    cta: "Talk to us about your business",
+    cta: "Solutions for your business",
+    href: "/solutions/commercial",
     image: business,
     alt: "A worker in a safety vest fitting a large array of solar panels",
   },
@@ -45,9 +48,9 @@ export function Solutions() {
               <p className="mt-2 font-medium">{s.summary}</p>
               <p className="mt-1 flex-1 text-muted">{s.needs}</p>
               <p className="mt-4">
-                <a href="#quote" data-topic="A complete solar system" className="text-link">
+                <Link href={s.href} className="text-link">
                   {s.cta} <span aria-hidden="true">→</span>
-                </a>
+                </Link>
               </p>
             </article>
           ))}

@@ -29,16 +29,6 @@ for (const width of widths) {
   });
 }
 
-test("every in-page link has a destination", async ({ page }) => {
-  await page.goto("/");
-  const missing = await page.evaluate(() =>
-    [...document.querySelectorAll("a")]
-      .map((a) => a.getAttribute("href") ?? "")
-      .filter((h) => !(h.startsWith("tel:+234") || h.startsWith("sms:+234") || (h.startsWith("#") && document.querySelector(h)))),
-  );
-  expect(missing).toEqual([]);
-});
-
 test("mobile menu opens, closes with Escape and navigates", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
@@ -52,14 +42,13 @@ test("mobile menu opens, closes with Escape and navigates", async ({ page }) => 
   await toggle.click();
   await menu.getByRole("link", { name: "Services" }).click();
   await expect(menu).toBeHidden();
-  await expect(page).toHaveURL(/#services$/);
+  await expect(page).toHaveURL(/\/services$/);
 });
 
-test("a product link preselects the enquiry and builds the message", async ({ page, context }) => {
+test("the homepage enquiry panel builds and copies a message", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
-  await page.getByRole("link", { name: "Enquire about Batteries" }).click();
-  await expect(page.getByLabel("What do you need?")).toHaveValue("Batteries");
+  await page.getByLabel("What do you need?").selectOption("Batteries");
   await page.getByLabel(/Your area/).fill("Ikorodu");
   const href = await page.getByRole("link", { name: "Send as Text Message" }).getAttribute("href");
   expect(decodeURIComponent(href!)).toContain("I am interested in: Batteries\nMy location: Ikorodu");

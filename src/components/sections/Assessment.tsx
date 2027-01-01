@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { enquiryHref } from "../../lib/enquiry";
+
 const steps = [
   { title: "List your appliances", detail: "What you want to keep running, and how many of each." },
   { title: "Estimate your hours", detail: "How long you use them, and how much backup you want." },
@@ -15,9 +18,9 @@ export function Assessment() {
           <p className="mt-4 text-slate-300">
             You do not need to know solar terms. Tell us what you want to power and we will work out a starting point with you.
           </p>
-          <a href="#quote" data-topic="A complete solar system" className="btn btn-primary mt-8 max-sm:w-full">
+          <Link href={enquiryHref("A complete solar system")} className="btn btn-primary mt-8 max-sm:w-full">
             Start My Enquiry
-          </a>
+          </Link>
         </div>
         <ol className="grid gap-6 sm:grid-cols-3">
           {steps.map((s, i) => (

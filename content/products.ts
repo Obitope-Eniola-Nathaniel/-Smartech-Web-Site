@@ -1,85 +1,57 @@
 import type { StaticImageData } from "next/image";
 import { z } from "zod";
-import inverters from "../public/images/categories/inverters.webp";
-import batteries from "../public/images/categories/batteries.webp";
-import solarPanels from "../public/images/categories/solar-panels.webp";
-import solarGenerators from "../public/images/categories/solar-generators.webp";
-import streetLights from "../public/images/categories/street-lights.webp";
-import floodlights from "../public/images/categories/floodlights.webp";
-import electrical from "../public/images/categories/electrical.webp";
+import generator from "../public/images/categories/solar-generators.webp";
 
-export type Category = {
+// Individual products. A product gets a public page only when `verified` is true, meaning the owner has
+// confirmed the business sells it and that every detail listed here is correct. Leave unknown fields out.
+export type Product = {
   slug: string;
+  category: string;
   name: string;
+  brand?: string;
+  verified: boolean;
   summary: string;
-  image: StaticImageData;
-  alt: string;
+  description: string;
+  images: { src: StaticImageData; alt: string; illustrative?: boolean }[];
+  specs?: [label: string, value: string][];
+  applications?: string[];
+  features?: string[];
+  /** in naira; shown only when confirmed */
+  price?: number;
+  warranty?: string;
+  availability?: string;
 };
 
-export const coreCategories: Category[] = [
+const image = { src: generator, alt: "Illustration of an Echo Series solar generator", illustrative: true };
+
+// DRAFTS from supplier promotional material, not yet confirmed by the owner. No price or warranty on purpose.
+export const products: Product[] = [
   {
-    slug: "solar-panels",
-    name: "Solar Panels",
-    summary: "Turn daylight into electricity for your property.",
-    image: solarPanels,
-    alt: "Close view of solar panels on a roof",
+    slug: "aurora-echo-1kwh",
+    category: "solar-generators",
+    name: "Aurora Power Echo Series 1 kWh",
+    brand: "Aurora Power",
+    verified: false,
+    summary: "All-in-one solar generator, 1 kWh storage and 500 W output.",
+    description: "An all-in-one unit combining battery and inverter, for smaller loads.",
+    images: [image],
+    specs: [["Storage", "1 kWh"], ["Rated output", "500 W"], ["Battery voltage", "3.2 V"]],
+    applications: ["Lights, fans and phone or laptop charging"],
+    features: ["Plug and play", "No installation needed"],
   },
   {
-    slug: "inverters",
-    name: "Inverters",
-    summary: "Convert solar and battery power for everyday appliances.",
-    image: inverters,
-    alt: "Illustration of two wall-mounted inverters above a set of batteries",
-  },
-  {
-    slug: "batteries",
-    name: "Batteries",
-    summary: "Store energy for when you need it.",
-    image: batteries,
-    alt: "Illustration of rack-mounted storage batteries on a pallet",
-  },
-  {
-    slug: "solar-generators",
-    name: "Solar Generators",
-    summary: "Compact, movable backup power in one unit.",
-    image: solarGenerators,
-    alt: "An all-in-one solar generator with two power sockets",
+    slug: "aurora-echo-2kwh",
+    category: "solar-generators",
+    name: "Aurora Power Echo Series 2 kWh",
+    brand: "Aurora Power",
+    verified: false,
+    summary: "All-in-one solar generator, 2 kWh storage and 1000 W output.",
+    description: "An all-in-one unit combining battery and inverter, for longer backup or slightly larger loads.",
+    images: [image],
+    specs: [["Storage", "2 kWh"], ["Rated output", "1000 W"], ["Battery voltage", "6.4 V"]],
+    applications: ["Lights, fans, television and laptop charging"],
+    features: ["Plug and play", "No installation needed"],
   },
 ];
 
-export const moreCategories: Category[] = [
-  {
-    slug: "street-lights",
-    name: "Solar Street Lights",
-    summary: "Outdoor lighting for streets and compounds.",
-    image: streetLights,
-    alt: "A solar street light head with six LED panels",
-  },
-  {
-    slug: "floodlights",
-    name: "Solar Floodlights",
-    summary: "Wide-area light for yards, shops and sites.",
-    image: floodlights,
-    alt: "An LED floodlight",
-  },
-  {
-    slug: "electrical",
-    name: "Electrical Appliances",
-    summary: "Sockets, switches and LED bulbs.",
-    image: electrical,
-    alt: "A display board of wall switches and sockets",
-  },
-];
-
-export const otherCategories = ["Solar appliances", "Solar-powered power banks", "Electric vehicle chargers"];
-
-/** Options offered in the enquiry panel. */
-export const enquiryTopics = [
-  "A complete solar system",
-  "Solar installation",
-  ...[...coreCategories, ...moreCategories].map((c) => c.name),
-  ...otherCategories,
-  "Logistics",
-] as const;
-
-z.array(z.string().min(1)).parse(enquiryTopics);
+z.array(z.object({ slug: z.string().regex(/^[a-z0-9-]+$/), category: z.string(), verified: z.boolean(), price: z.number().positive().optional() })).parse(products);

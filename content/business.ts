@@ -34,4 +34,18 @@ export const business = schema.parse({
 
 export const fullAddress = `${business.address.street}, ${business.address.area}, ${business.address.state}, ${business.address.country}`;
 
+/** Set only at official launch. Its presence is what allows search engines to index the site. */
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || null;
+
+/** Address used for canonical and social links. On Vercel previews it follows the deployment. */
+export const baseUrl =
+  siteUrl ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
+/** Shows draft products and unapproved media. For local review only. */
+export const previewUnapproved = process.env.NEXT_PUBLIC_PREVIEW_UNAPPROVED === "1";
+
+/** Add only accounts the owner confirms are official. */
+export const socialLinks: { label: string; href: string }[] = [];

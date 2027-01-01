@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { business, fullAddress } from "../../../content/business";
 import { reasons } from "../../../content/home";
 import { SectionHeading } from "../ui/SectionHeading";
@@ -11,6 +12,9 @@ export function About() {
             {business.name} supplies solar and electrical equipment, installs solar systems and handles logistics.
           </SectionHeading>
           <p className="mt-6 border-l-2 border-orange-500 pl-4 text-sm text-muted">{fullAddress}</p>
+          <Link href="/about" className="btn btn-outline mt-6 max-sm:w-full">
+            About {business.shortName}
+          </Link>
         </div>
         <ul className="grid gap-x-8 sm:grid-cols-2">
           {reasons.map((r) => (

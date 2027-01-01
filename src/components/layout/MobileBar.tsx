@@ -1,11 +1,14 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { business } from "../../../content/business";
 
 /** Appears on small screens once the hero has scrolled past, and steps aside at the quote section and footer. */
 export function MobileBar() {
   const [show, setShow] = useState(false);
+  const path = usePathname();
 
   useEffect(() => {
     const update = () => {
@@ -16,7 +19,7 @@ export function MobileBar() {
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
-  }, []);
+  }, [path]);
 
   if (!show) return null;
   return (
@@ -24,9 +27,9 @@ export function MobileBar() {
       <a href={`tel:${business.phones[0].e164}`} className="btn btn-outline">
         Call Us
       </a>
-      <a href="#quote" className="btn btn-primary">
+      <Link href="/contact#quote" className="btn btn-primary">
         Request a Quote
-      </a>
+      </Link>
     </div>
   );
 }

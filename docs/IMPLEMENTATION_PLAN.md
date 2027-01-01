@@ -43,6 +43,10 @@ Phone numbers, address and names live only in `content/business.ts`.
 
 Phase 1 can start with temporary assets (a logo crop and an interim hero), clearly listed as blockers to launch.
 
+## Status
+
+Phase 1 delivered and on the Vercel preview. Phase 2 delivered, awaiting review: see [PHASE_2_REPORT.md](PHASE_2_REPORT.md). Content now lives in `content/catalogue.ts`, `products.ts`, `solutions.ts`, `home.ts` and `business.ts`.
+
 ## Launch checklist
 
 - Links, buttons and mobile menu checked.

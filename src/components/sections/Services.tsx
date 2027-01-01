@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { services } from "../../../content/home";
 import installation from "../../../public/images/services/installation.webp";
 import { SectionHeading } from "../ui/SectionHeading";
@@ -29,9 +30,9 @@ export function Services() {
               </div>
             ))}
           </dl>
-          <a href="#quote" data-topic="Solar installation" className="btn btn-outline mt-8 max-sm:w-full">
-            Ask About Installation
-          </a>
+          <Link href="/services" className="btn btn-outline mt-8 max-sm:w-full">
+            Discover Our Services
+          </Link>
         </div>
       </div>
     </section>

@@ -1,11 +1,17 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { navigation } from "../../../content/home";
 
 export function Header({ logo }: { logo: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
+  const path = usePathname();
+  const current = (href: string) => (href === "/" ? path === "/" : path.startsWith(href)) ? ("page" as const) : undefined;
+
+  useEffect(() => setOpen(false), [path]);
 
   useEffect(() => {
     if (!open) return;
@@ -27,26 +33,26 @@ export function Header({ logo }: { logo: React.ReactNode }) {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-white">
       <div className="container-page flex h-16 items-center justify-between gap-4 lg:h-19">
-        <a href="#top">
+        <Link href="/">
           {logo}
-        </a>
+        </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex gap-7 text-[15px] font-medium">
             {navigation.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="py-2 text-ink hover:text-blue-700 hover:underline underline-offset-8">
+                <Link href={item.href} aria-current={current(item.href)} className="py-2 text-ink underline-offset-8 hover:text-blue-700 hover:underline aria-[current=page]:text-blue-700 aria-[current=page]:underline">
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href="#quote" className="btn btn-primary max-sm:hidden">
+          <Link href="/contact#quote" className="btn btn-primary max-sm:hidden">
             Request a Quote
-          </a>
+          </Link>
           <button
             ref={toggle}
             type="button"
@@ -67,15 +73,15 @@ export function Header({ logo }: { logo: React.ReactNode }) {
         <ul className="container-page py-2">
           {navigation.map((item) => (
             <li key={item.href} className="border-b border-border last:border-0">
-              <a href={item.href} className="block py-3.5 font-medium" onClick={() => setOpen(false)}>
+              <Link href={item.href} aria-current={current(item.href)} className="block py-3.5 font-medium aria-[current=page]:text-blue-700" onClick={() => setOpen(false)}>
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
           <li className="py-3 sm:hidden">
-            <a href="#quote" className="btn btn-primary w-full" onClick={() => setOpen(false)}>
+            <Link href="/contact#quote" className="btn btn-primary w-full" onClick={() => setOpen(false)}>
               Request a Quote
-            </a>
+            </Link>
           </li>
         </ul>
       </nav>

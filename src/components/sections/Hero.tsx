@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 // INTERIM photograph: replace with the residential hero via scripts/prepare-images.mjs.
 import hero from "../../../public/images/hero/home.webp";
 
@@ -26,12 +27,12 @@ export function Hero() {
           </h1>
           <p className="mt-5 max-w-md text-lg text-slate-200">Smart solar energy solutions for your home and business.</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#quote" className="btn btn-primary">
+            <Link href="/contact#quote" className="btn btn-primary">
               Request a Quote
-            </a>
-            <a href="#products" className="btn btn-on-navy">
+            </Link>
+            <Link href="/products" className="btn btn-on-navy">
               Explore Products
-            </a>
+            </Link>
           </div>
         </div>
       </div>

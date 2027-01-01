@@ -78,3 +78,18 @@ It shows a handheld pan across a factory floor: stacked and assembling teal-and-
 All folders were checked again before building and before reporting. **No new files had arrived**: no prepared logo, residential hero, family photograph or product photography. The "Missing images" list above still stands.
 
 Where each image is used now, what is temporary, and the exact subjects and ratios required are in [PHASE_1_REPORT.md](PHASE_1_REPORT.md). To swap an image, change its source in `scripts/prepare-images.mjs` and run `npm run images`, then rebuild. The logo is built by the second half of that script; replace that block when the prepared logo arrives, and update its alt text or crops as needed.
+
+## Phase 2 use (1 January 2027)
+
+No new images since the inverter and battery illustrations.
+
+| Web copy | Source in `image/` | Used on | Permission or replacement |
+|---|---|---|---|
+| `items/sl-1`, `sl-2`, `sl-3`, `sl-4` | `18`, `21`, `14`, `9` | Street lights | Confirm stocked and solar |
+| `items/fl-1`, `fl-2` | `6`, `19` | Floodlights | Confirm stocked |
+| `items/el-1` to `el-7` | `3`, `4`, `5`, `1`, `8`, `11`, `7` | Electrical | Confirm stocked |
+| `categories/inverters`, `lifestyle/equipment-room` | `Solar Battery Inverter Room.png` | Inverters, commercial solutions | AI illustration |
+| `categories/batteries` | `Industrial Battery Storage Installation.png` | Batteries | AI illustration |
+| `public/videos/` (not in git) | `battery-image.mp4` | Local preview only | Permission required |
+
+Supplier-branded lamp photographs (`2`, `13`, `15`, `17`) and `10`, `16` are not used.

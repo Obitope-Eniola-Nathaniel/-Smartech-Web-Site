@@ -1,5 +1,6 @@
-import { business, fullAddress } from "../../../content/business";
-import { coreCategories, moreCategories } from "../../../content/products";
+import Link from "next/link";
+import { business, fullAddress, socialLinks } from "../../../content/business";
+import { categories } from "../../../content/catalogue";
 import { services } from "../../../content/home";
 import { Logo } from "../ui/Logo";
 
@@ -19,11 +20,11 @@ export function Footer() {
         <div>
           <h2 className={heading}>Products</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
-            {[...coreCategories, ...moreCategories].map((c) => (
+            {categories.map((c) => (
               <li key={c.slug}>
-                <a href="#products" className="hover:text-white hover:underline">
+                <Link href={`/products/${c.slug}`} className="hover:text-white hover:underline">
                   {c.name}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -33,9 +34,9 @@ export function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm">
             {services.map((s) => (
               <li key={s.name}>
-                <a href="#services" className="hover:text-white hover:underline">
+                <Link href="/services" className="hover:text-white hover:underline">
                   {s.name}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -57,9 +58,20 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/15">
-        <p className="container-page py-5 text-sm">
-          © {new Date().getFullYear()} {business.name}
-        </p>
+        <div className="container-page flex flex-wrap items-center justify-between gap-3 py-5 text-sm max-md:pb-24">
+          <p>
+            © {new Date().getFullYear()} {business.name}
+          </p>
+          <ul className="flex gap-5">
+            {[{ label: "About", href: "/about" }, { label: "Solutions", href: "/solutions" }, { label: "Contact", href: "/contact" }, ...socialLinks].map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="py-1 hover:text-white hover:underline">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </footer>
   );
