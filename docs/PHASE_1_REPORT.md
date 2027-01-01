@@ -15,7 +15,8 @@ Project foundation, design tokens, Manrope and Inter, responsive header and mobi
 | Logo | `image/Glossy Solar Home Energy Logo.png` | Prepared reconstruction, awaiting owner approval |
 | Hero | `image/solarpanel2.jpg` (1000×667) | **Temporary**, soft on large screens, not residential, licence unconfirmed |
 | Solar panels card | Crop of the AI technician image | Illustrative |
-| Inverters, batteries cards | Crops from `image/smarttech image.jpeg` | Low resolution, likely supplier photos, confirm rights; not company installations |
+| Inverters card | Crop of `image/Solar Battery Inverter Room.png` | AI-generated, illustrative |
+| Batteries card | Crop of `image/Industrial Battery Storage Installation.png` | AI-generated, illustrative |
 | Solar generators card | Crop of the AI Aurora graphic | Illustrative; shows Aurora branding, confirm rights |
 | Street lights card | `image/18.jpeg` | Confirm product is sold |
 | Floodlights card | `image/6.jpeg` | Confirm product is sold |
@@ -60,8 +61,6 @@ Lighthouse, local server, run before the last logo-only image change:
 | Nigerian house with rooftop solar, house to the right, calm sky or wall to the left | 16:9, ≥ 2400×1350 | Hero |
 | Nigerian family together in a well-lit living room, evening | 3:2, ≥ 2000×1333 | "For your home" |
 | Shop or office working with lights and equipment on | 3:2, ≥ 2000×1333 | "For your business" |
-| Inverter, front view, plain light background, no text | 1:1, ≥ 1600 | Inverters card |
-| Lithium battery, plain light background, no text | 1:1, ≥ 1600 | Batteries card |
 | Single solar panel, plain light background | 1:1, ≥ 1600 | Solar panels card |
 
 ## Launch blockers

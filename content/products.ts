@@ -29,14 +29,14 @@ export const coreCategories: Category[] = [
     name: "Inverters",
     summary: "Convert solar and battery power for everyday appliances.",
     image: inverters,
-    alt: "Two wall-mounted solar inverters",
+    alt: "Illustration of two wall-mounted inverters above a set of batteries",
   },
   {
     slug: "batteries",
     name: "Batteries",
     summary: "Store energy for when you need it.",
     image: batteries,
-    alt: "A stack of rack-mounted storage batteries",
+    alt: "Illustration of rack-mounted storage batteries on a pallet",
   },
   {
     slug: "solar-generators",

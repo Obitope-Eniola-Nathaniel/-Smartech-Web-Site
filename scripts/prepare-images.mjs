@@ -12,9 +12,9 @@ const images = [
   { to: "services/installation", src: "image/Solar Technician Installing Rooftop Panels.png" }, // AI illustration
   { to: "lifestyle/business", src: "image/solarpanel.jpg" },
   { to: "categories/solar-panels", src: "image/Solar Technician Installing Rooftop Panels.png", crop: [880, 500, 560, 560] },
-  // Cut from the "Demonstration case" sheet: illustrative, not company installations
-  { to: "categories/inverters", src: "image/smarttech image.jpeg", crop: [414, 748, 200, 200] },
-  { to: "categories/batteries", src: "image/smarttech image.jpeg", crop: [735, 945, 300, 300] },
+  // AI-generated illustrations, not company installations
+  { to: "categories/inverters", src: "image/Solar Battery Inverter Room.png", crop: [10, 0, 880, 880] },
+  { to: "categories/batteries", src: "image/Industrial Battery Storage Installation.png", crop: [20, 553, 780, 780] },
   { to: "categories/solar-generators", src: "image/Aurora Power Echo Series Solar Inverters.png", crop: [68, 270, 540, 595], padLeft: 55 },
   { to: "categories/street-lights", src: "image/18.jpeg", crop: [0, 300, 1536, 1536] },
   { to: "categories/floodlights", src: "image/6.jpeg", crop: [100, 0, 1180, 960] },
